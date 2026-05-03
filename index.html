@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUCA｜優しすぎるあなたへ</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf7f2;
+  --bg2: #f2ede4;
+  --ink: #1c1814;
+  --ink-mid: #4a4540;
+  --ink-light: #8a8078;
+  --cream: #f5efe4;
+  --sage: #6b8c72;
+  --sage-pale: rgba(107,140,114,0.1);
+  --blush: #c47a8a;
+  --blush-pale: rgba(196,122,138,0.08);
+  --gold: #b8860b;
+  --gold-pale: rgba(184,134,11,0.08);
+  --border: rgba(28,24,20,0.08);
+  --border-dark: rgba(28,24,20,0.15);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* 和紙テクスチャ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== ヒーロー ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 24px;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(170deg, #fdf5f0 0%, #f5ede4 50%, #ede5d8 100%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  color: var(--blush);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(32px, 7vw, 64px);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--blush);
+  position: relative;
+}
+
+.hero-title em::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 0; right: 0;
+  height: 2px;
+  background: var(--blush);
+  opacity: 0.3;
+}
+
+.hero-sub {
+  font-size: clamp(14px, 2.5vw, 17px);
+  color: var(--ink-mid);
+  max-width: 560px;
+  line-height: 2;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+  margin-bottom: 48px;
+}
+
+.hero-scroll {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--ink-light);
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--ink-light), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ===== メインコンテンツ ===== */
+.content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 80px 28px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+/* セクション */
+.section {
+  margin-bottom: 80px;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* セクションラベル */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.label-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border-dark), transparent);
+}
+
+.label-text {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--ink-light);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* 見出し */
+.section-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.section-title .accent { color: var(--blush); }
+.section-title .sage-accent { color: var(--sage); }
+
+/* 本文 */
+.body-text {
+  font-size: 15px;
+  color: var(--ink-mid);
+  line-height: 2.0;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.body-text strong { color: var(--ink); font-weight: 700; }
+.body-text em { font-style: normal; color: var(--blush); font-weight: 500; }
+
+/* 科学ラベル付きカード */
+.science-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px 32px;
+  margin: 28px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.science-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(to bottom, var(--sage), transparent);
+}
+
+.science-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+  border: 1px solid rgba(107,140,114,0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.science-text {
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+.science-text strong { color: var(--ink); font-weight: 700; }
+
+/* 引用ブロック */
+.quote-block {
+  border-left: 3px solid var(--blush);
+  padding: 20px 28px;
+  margin: 32px 0;
+  background: var(--blush-pale);
+  border-radius: 0 4px 4px 0;
+}
+
+.quote-text {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(16px, 2.5vw, 19px);
+  line-height: 1.9;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* チェックリスト */
+.checklist {
+  background: var(--bg2);
+  border: 1px solid var(--border-dark);
+  border-radius: 4px;
+  padding: 28px 32px;
+  margin: 28px 0;
+}
+
+.checklist-title {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--ink-light);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.check-item:last-child { border-bottom: none; }
+
+.check-box {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border-dark);
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background: white;
+  font-size: 12px;
+  color: transparent;
+}
+
+.check-item.checked .check-box {
+  background: var(--blush);
+  border-color: var(--blush);
+  color: white;
+}
+
+.check-item.checked .check-label {
+  color: var(--ink-light);
+  text-decoration: line-through;
+  text-decoration-color: var(--blush);
+}
+
+.check-label {
+  font-size: 13px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+  transition: all 0.2s ease;
+}
+
+/* 3つのカギカード */
+.key-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 32px 0;
+}
+
+.key-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 32px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.key-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+}
+
+.key-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.key-card.key1::after { background: linear-gradient(to right, var(--blush), transparent); }
+.key-card.key2::after { background: linear-gradient(to right, var(--sage), transparent); }
+.key-card.key3::after { background: linear-gradient(to right, var(--gold), transparent); }
+
+.key-number {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+  opacity: 0.08;
+  position: absolute;
+  top: 16px; right: 24px;
+}
+
+.key1 .key-number { color: var(--blush); }
+.key2 .key-number { color: var(--sage); }
+.key3 .key-number { color: var(--gold); }
+
+.key-tag {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.key1 .key-tag { background: var(--blush-pale); color: var(--blush); }
+.key2 .key-tag { background: var(--sage-pale); color: var(--sage); }
+.key3 .key-tag { background: var(--gold-pale); color: var(--gold); }
+
+.key-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.key-desc {
+  font-size: 13px;
+  color: var(--ink-mid);
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.key-science {
+  font-size: 12px;
+  color: var(--sage);
+  background: var(--sage-pale);
+  border-radius: 3px;
+  padding: 8px 12px;
+  line-height: 1.7;
+}
+
+/* ワークボックス */
+.work-box {
+  border: 1.5px solid var(--border-dark);
+  border-radius: 4px;
+  margin: 36px 0;
+  overflow: hidden;
+}
+
+.work-header {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.work-icon {
+  font-size: 16px;
+}
+
+.work-title-sm {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.work-body {
+  padding: 28px 32px;
+  background: white;
+}
+
+.work-q {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+
+.work-hint {
+  font-size: 11px;
+  color: var(--ink-light);
+  margin-bottom: 14px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.work-textarea {
+  width: 100%;
+  min-height: 100px;
+  background: var(--bg);
+  border: 1px solid var(--border-dark);
+  border-radius: 3px;
+  padding: 14px 16px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.8;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+  caret-color: var(--blush);
+}
+
+.work-textarea:focus {
+  outline: none;
+  border-color: var(--blush);
+  background: white;
+}
+
+.work-textarea::placeholder { color: var(--ink-light); }
+
+.work-multi {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 神経科学インサイトバー */
+.neuro-bar {
+  background: linear-gradient(135deg, #1c2820, #0d1a10);
+  color: #a8d4b0;
+  border-radius: 4px;
+  padding: 24px 28px;
+  margin: 32px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.neuro-bar::before {
+  content: '🧠';
+  position: absolute;
+  right: 20px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 48px;
+  opacity: 0.08;
+}
+
+.neuro-label {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: #6ab57a;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.neuro-text {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #c8e8cc;
+  font-weight: 300;
+}
+
+.neuro-text strong { color: #e8f8ea; font-weight: 700; }
+
+/* 量子インサイト */
+.quantum-block {
+  background: linear-gradient(135deg, #1a1228, #0d0a18);
+  color: #c8b8e8;
+  border-radius: 4px;
+  padding: 28px 32px;
+  margin: 32px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.quantum-block::before {
+  content: '✦';
+  position: absolute;
+  right: 24px; top: 24px;
+  font-size: 48px;
+  opacity: 0.06;
+  color: #c8b8e8;
+}
+
+.quantum-label {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: #a090d0;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.quantum-text {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #d8c8f0;
+  font-weight: 300;
+}
+
+.quantum-text strong { color: #f0e8ff; font-weight: 700; }
+
+/* セパレーター */
+.sep {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 60px 0;
+}
+
+.sep::before, .sep::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.sep-mark {
+  font-size: 10px;
+  color: var(--ink-light);
+  letter-spacing: 0.3em;
+}
+
+/* 自己肯定メッセージ */
+.affirmation {
+  background: linear-gradient(135deg, #fdf0f3, #f5e8f0);
+  border: 1px solid rgba(196,122,138,0.2);
+  border-radius: 4px;
+  padding: 44px 40px;
+  text-align: center;
+  margin: 40px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.affirmation::before {
+  content: '♡';
+  position: absolute;
+  font-size: 200px;
+  color: var(--blush);
+  opacity: 0.03;
+  top: -40px; right: -20px;
+  line-height: 1;
+}
+
+.affirmation-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.affirmation-text {
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 2.1;
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* クロージング */
+.closing {
+  text-align: center;
+  padding: 60px 24px 40px;
+  border-top: 1px solid var(--border);
+  margin-top: 80px;
+}
+
+.closing-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.closing-text {
+  font-size: 13px;
+  color: var(--ink-mid);
+  line-height: 2;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.closing-sign {
+  font-size: 12px;
+  color: var(--ink-light);
+  letter-spacing: 0.1em;
+  margin-top: 24px;
+}
+
+/* 進捗インジケーター */
+.progress-indicator {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--border);
+  z-index: 100;
+}
+
+.progress-bar-read {
+  height: 100%;
+  background: linear-gradient(to right, var(--blush), var(--sage));
+  width: 0%;
+  transition: width 0.1s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .content { padding: 60px 20px 80px; }
+  .science-card, .work-body, .key-card { padding: 22px 20px; }
+  .affirmation { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 読書進捗バー -->
+<div class="progress-indicator">
+  <div class="progress-bar-read" id="readProgress"></div>
+</div>
+
+<!-- ===== ヒーロー ===== -->
+<section class="hero">
+  <div class="hero-eyebrow">OUCA｜在り方デザイン</div>
+  <h1 class="hero-title">
+    <em>優しすぎる</em>あなたへ。<br>
+    その優しさの正体を、<br>
+    科学が解き明かす。
+  </h1>
+  <p class="hero-sub">
+    あなたが「優しすぎる」のは、弱さではない。<br>
+    それは、脳と神経が命がけで作り上げた<br>
+    生存のための知恵だった。
+  </p>
+  <div class="hero-scroll">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== メインコンテンツ ===== -->
+<div class="content">
+
+  <!-- 0. チェックリスト -->
+  <div class="section" id="s0">
+    <div class="section-label">
+      <div class="label-text">SELF CHECK</div>
+      <div class="label-line"></div>
+    </div>
+    <h2 class="section-title">まず、あなたに<span class="accent">当てはまるもの</span>を<br>チェックしてみてください</h2>
+    <p class="body-text">正直に。誰にも見せなくていい。ここだけの話として。</p>
+
+    <div class="checklist">
+      <div class="checklist-title">「優しすぎる人」あるあるチェックリスト</div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-label">本当はイヤなのに「大丈夫」と言っている</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-label">自分のことは後回しにしてしまう</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-label">他人と比べて「自分なんて…」と思いがち</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-label">本当に困るまで助けを求められない</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-label">自分の価値を証明するために必要以上に頑張りすぎる</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-label">自分が我慢すれば丸く収まると感情を抑え込む</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-label">自分が何をしたいのか、わからなくなることがある</div>
+      </div>
+    </div>
+    <p class="body-text">いくつ当てはまりましたか？<br>
+    <strong>3つ以上当てはまったあなたへ。</strong><br>
+    まず、これだけ伝えさせてください。</p>
+
+    <div class="quote-block">
+      <div class="quote-text">あなたは、ずっとよく頑張ってきた。<br>本当に、よく頑張ってきた。</div>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-mark">◆</div></div>
+
+  <!-- 1. 優しさの正体 -->
+  <div class="section" id="s1">
+    <div class="section-label">
+      <div class="label-text">CHAPTER 01</div>
+      <div class="label-line"></div>
+    </div>
+    <h2 class="section-title">「優しすぎる」のは<br><span class="accent">防衛人格</span>だった</h2>
+
+    <p class="body-text">
+      あなたが「優しすぎる」のは、性格でも弱さでもありません。<br>
+      それは、<strong>脳と神経系が、あなたを守るために作り上げた精巧なシステム</strong>です。
+    </p>
+
+    <div class="science-card">
+      <div class="science-badge">🧬 神経科学 ｜ ポリヴェーガル理論</div>
+      <p class="science-text">
+        ポーゲス博士のポリヴェーガル理論によれば、人間の神経系には「戦う・逃げる」以外に<strong>「凍りつく・なだめる」</strong>という生存戦略があります。<br><br>
+        幼少期に「怒ると危険」「目立つと叩かれる」「自分を消せば安全」と学習した神経系は、<strong>相手をなだめ、場を和らせ、自分を小さく見せることで安全を確保する</strong>ように設計されます。<br><br>
+        これが「優しすぎる人格」の神経科学的な正体です。
+      </p>
+    </div>
+
+    <p class="body-text">
+      つまり、あなたの優しさは<em>弱さではなく、生き抜くための知恵</em>だった。<br>
+      子どもだったあなたが、その環境で生き延びるために選んだ、<strong>最も賢い選択</strong>だったのです。
+    </p>
+
+    <div class="neuro-bar">
+      <div class="neuro-label">🔬 脳科学インサイト</div>
+      <p class="neuro-text">
+        繰り返し「自分を抑える」行動をとることで、脳の<strong>前頭前皮質（自己主張の中枢）と扁桃体（危険感知）の回路</strong>が「自己主張＝危険」という信号で結びつきます。これは神経可塑性（脳の学習機能）による適応であり、意志の弱さとは無関係です。
+      </p>
+    </div>
+
+    <div class="work-box">
+      <div class="work-header">
+        <div class="work-icon">✏️</div>
+        <div class="work-title-sm">WORK 01｜過去の「なだめ行動」を振り返る</div>
+      </div>
+      <div class="work-body">
+        <div class="work-multi">
+          <div>
+            <div class="work-q">子どもの頃、誰かの怒りや不機嫌を「なんとかしよう」とした記憶はありますか？</div>
+            <div class="work-hint">親、先生、友人…誰でも構いません。思い当たる場面を書いてみてください。</div>
+            <textarea class="work-textarea" placeholder="例：お母さんが怒っているとき、先に謝っていた。兄弟ゲンカを止めようとしていた…"></textarea>
+          </div>
+          <div>
+            <div class="work-q">そのとき「自分を小さくすること」で、何かを守っていましたか？</div>
+            <div class="work-hint">関係？安全？愛情？何を守ろうとしていたのか、感じるままに書いてみてください。</div>
+            <textarea class="work-textarea" placeholder="例：家の平和。お母さんの笑顔。自分が叩かれないこと…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-mark">◆</div></div>
+
+  <!-- 2. 才能でもある -->
+  <div class="section" id="s2">
+    <div class="section-label">
+      <div class="label-text">CHAPTER 02</div>
+      <div class="label-line"></div>
+    </div>
+    <h2 class="section-title">でも本当は、<br><span class="sage-accent">すごい才能</span>でもある</h2>
+
+    <p class="body-text">
+      防衛として発達した「優しさ」は、同時に<strong>本物の才能</strong>でもあります。<br>
+      それは偶然ではなく、その気質を持って生まれたあなたが磨き続けてきた力です。
+    </p>
+
+    <div class="science-card">
+      <div class="science-badge">🧠 心理学 ｜ HSP研究（アーロン博士）</div>
+      <p class="science-text">
+        感受性の高い人（HSP）の脳は、<strong>島皮質と鏡像ニューロンが通常より活性化</strong>しており、他者の感情や場の空気を「自分のこと」のように深く処理します。<br><br>
+        これは「空気を読む」「人の痛みに寄り添う」「本質を感じ取る」といった才能として現れます。<strong>人間の本来の優しさや共感能力を、最も深く体現できる気質</strong>と言えます。
+      </p>
+    </div>
+
+    <p class="body-text">
+      あなたが持っているのは、<strong>中庸的なバランス感覚・人の感情を受け取る受容力・俯瞰して全体を見渡す力</strong>。<br>
+      これらは、AIにも、合理主義者にも、絶対に真似できない人間的な知性です。
+    </p>
+
+    <div class="quote-block">
+      <div class="quote-text">「優しすぎる」のではない。<br>あなたは<em>深く感じられる人</em>なのだ。</div>
+    </div>
+
+    <div class="work-box">
+      <div class="work-header">
+        <div class="work-icon">✏️</div>
+        <div class="work-title-sm">WORK 02｜あなたの「感じる力」を棚卸しする</div>
+      </div>
+      <div class="work-body">
+        <div class="work-multi">
+          <div>
+            <div class="work-q">「あなたがいてくれて助かった」と言われた経験を思い出してください。どんな場面でしたか？</div>
+            <div class="work-hint">些細なことでも構いません。誰かに感謝された記憶を3つ書いてみてください。</div>
+            <textarea class="work-textarea" placeholder="例：友人が落ち込んでいたとき、話を聴いた。職場でチームの空気が悪いとき、橋渡しをした…"></textarea>
+          </div>
+          <div>
+            <div class="work-q">あなたが「感じ取れること」で、周囲の人が気づかないことはありますか？</div>
+            <div class="work-hint">場の空気・人の微妙な変化・言葉の裏にある感情…何でも。</div>
+            <textarea class="work-textarea" placeholder="例：その人が本当は怒っていることがわかる。誰かが無理している空気を感じる…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-mark">◆</div></div>
+
+  <!-- 3. デメリット -->
+  <div class="section" id="s3">
+    <div class="section-label">
+      <div class="label-text">CHAPTER 03</div>
+      <div class="label-line"></div>
+    </div>
+    <h2 class="section-title">ただし、<span class="accent">コストを知る</span>こと</h2>
+
+    <p class="body-text">
+      才能でもある「優しさ」には、使い続けることのコストがあります。<br>
+      これを知らないままでいると、じわじわと自分の内側が崩れていきます。
+    </p>
+
+    <div class="science-card">
+      <div class="science-badge">🔬 行動心理学 ｜ 自己消失パターン</div>
+      <p class="science-text">
+        心理学者のロジャーズは、他者への適応が続くと<strong>「本来の自己概念（本当の自分）」と「現実の自己（演じている自分）」のズレ</strong>が広がり、慢性的な不安・空虚感・自己嫌悪を引き起こすと示しました。<br><br>
+        「自分が何をしたいかわからない」「なぜか疲れている」という感覚は、<strong>本来の自分に戻るシグナル</strong>です。
+      </p>
+    </div>
+
+    <p class="body-text">
+      他者に合わせ続けるとき、脳の中では何が起きているでしょうか。<br>
+      <strong>「自分の感情・欲求を感知する島皮質の活動が抑制」</strong>され、<br>
+      やがて「自分が何を感じているかわからない」状態になります。
+    </p>
+
+    <div class="neuro-bar">
+      <div class="neuro-label">🔬 神経科学インサイト</div>
+      <p class="neuro-text">
+        慢性的な自己抑制は、<strong>デフォルトモードネットワーク（DMN）の自己参照機能を低下</strong>させます。DMNは「自分とは何者か」を処理する脳のネットワーク。ここが弱まると「自分の本音がわからない」「何がしたいかわからない」という状態になります。これは怠慢でも混乱でもなく、<strong>神経科学的な疲労</strong>です。
+      </p>
+    </div>
+
+    <div class="work-box">
+      <div class="work-header">
+        <div class="work-icon">✏️</div>
+        <div class="work-title-sm">WORK 03｜自分の内側を確認する</div>
+      </div>
+      <div class="work-body">
+        <div class="work-multi">
+          <div>
+            <div class="work-q">最近「本当はイヤだったけど、大丈夫と言った」場面はありましたか？</div>
+            <div class="work-hint">責めなくていいです。ただ、気づくことが最初の一歩。</div>
+            <textarea class="work-textarea" placeholder="例：頼まれた仕事を断れなかった。行きたくない飲み会に参加した…"></textarea>
+          </div>
+          <div>
+            <div class="work-q">「本当の自分がしたいこと」を、最後にしたのはいつですか？</div>
+            <div class="work-hint">小さなことでも。思い出せなければ「思い出せない」と書いてみてください。</div>
+            <textarea class="work-textarea" placeholder="例：ひとりで映画を観た。好きな音楽を大音量で聴いた…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-mark">◆</div></div>
+
+  <!-- 4. 3つのカギ -->
+  <div class="section" id="s4">
+    <div class="section-label">
+      <div class="label-text">CHAPTER 04</div>
+      <div class="label-line"></div>
+    </div>
+    <h2 class="section-title">自分らしく生きるための<br><span class="accent">3つのカギ</span></h2>
+
+    <p class="body-text">
+      優しすぎる人が「ただ我慢する」から「本来の自分を生きる」に変わるには、<br>
+      3つの方向転換が必要です。
+    </p>
+
+    <div class="key-cards">
+      <!-- カギ1 -->
+      <div class="key-card key1">
+        <div class="key-number">01</div>
+        <div class="key-tag">KEY 01</div>
+        <div class="key-title">「自分のため」に<br>時間と労力を使う</div>
+        <p class="key-desc">
+          優しすぎる人は、無意識に「他者のため」を先に計算します。でも実は、<strong>自分を大切にしない人は、他者からも大切にされにくい</strong>のです。「自分のことしか考えていません」くらいでちょうどいい。それが本当の「自分を信頼すること」です。
+        </p>
+        <div class="key-science">
+          💡 心理学：自己尊重感（セルフリスペクト）の高い人は、他者への境界線も健全に引けることが行動心理学の研究で示されています。自分を大切にすることは、わがままではなく<strong>関係性の健全化</strong>です。
+        </div>
+      </div>
+
+      <!-- カギ2 -->
+      <div class="key-card key2">
+        <div class="key-number">02</div>
+        <div class="key-tag">KEY 02</div>
+        <div class="key-title">豊かさを受け取る</div>
+        <p class="key-desc">
+          「自分なんかが受け取っていいのか」という感覚は、<strong>慢性的な自己否定が作り出す思い込み</strong>です。誰かがあなたに何かを届けようとするとき、それはその人の意思です。受け取ることで、<strong>豊かさの循環</strong>が生まれます。
+        </p>
+        <div class="key-science">
+          💡 量子力学的視点：私たちが「受け取れない」と感じるとき、エネルギーレベルで「閉じた場」を作っています。自己否定は文字通り、豊かさのエネルギーを<strong>弾き返すバリア</strong>として機能します。受け取る許可を自分に出すことで、流れが変わります。
+        </div>
+      </div>
+
+      <!-- カギ3 -->
+      <div class="key-card key3">
+        <div class="key-number">03</div>
+        <div class="key-tag">KEY 03</div>
+        <div class="key-title">本当の自分を<br>思いっきり表現する</div>
+        <p class="key-desc">
+          「目立ちすぎない」「叩かれない」「失敗しない」ために自分を抑え込んできた。でも今、そのコストはあなたが払い続けるには大きすぎます。<strong>あなたの才能・可能性・魅力は、遠慮なく出していい</strong>タイミングが来ています。
+        </p>
+        <div class="key-science">
+          💡 神経可塑性：「自己表現」を繰り返すことで、前頭前皮質と扁桃体の「自己主張＝危険」という古い回路は<strong>書き換えられます</strong>。脳は変わります。何歳からでも。
+        </div>
+      </div>
+    </div>
+
+    <div class="quantum-block">
+      <div class="quantum-label">✦ 量子力学的視点</div>
+      <p class="quantum-text">
+        量子力学では、観察者が現実を決定するという「観測問題」があります。<br><br>
+        私たちが<strong>「自分はこういう人間だ」と信じている観念</strong>は、現実を作り出すフィルターとして機能します。<br><br>
+        「自分は価値がない」「受け取ってはいけない」という観念は、その通りの現実を引き寄せます。<strong>内側の声が変われば、外側の景色が変わる</strong>。それは比喩ではなく、意識と現実の相互作用として理解できます。
+      </p>
+    </div>
+
+    <div class="work-box">
+      <div class="work-header">
+        <div class="work-icon">✏️</div>
+        <div class="work-title-sm">WORK 04｜自分への「許可」を書く</div>
+      </div>
+      <div class="work-body">
+        <div class="work-multi">
+          <div>
+            <div class="work-q">「自分のために〇〇していい」という許可を3つ書いてみてください。</div>
+            <div class="work-hint">「休んでいい」「断っていい」「欲しいと言っていい」など、どんな小さなことでも。</div>
+            <textarea class="work-textarea" style="min-height:120px;" placeholder="例：疲れたと言っていい。好きなものを食べていい。自分の意見を言っていい…"></textarea>
+          </div>
+          <div>
+            <div class="work-q">「本当の自分を出したら、どんな自分でいたいですか？」</div>
+            <div class="work-hint">周囲の目を気にせず、遠慮なく。あなたが本当になりたい姿を書いてみてください。</div>
+            <textarea class="work-textarea" placeholder="例：堂々と意見を言える人。自分の好きなことを仕事にしている人…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-mark">◆</div></div>
+
+  <!-- 5. 結び -->
+  <div class="section" id="s5">
+    <div class="section-label">
+      <div class="label-text">CLOSING</div>
+      <div class="label-line"></div>
+    </div>
+
+    <div class="affirmation">
+      <div class="affirmation-title">
+        あなたはずっと、<br>
+        誰かのために頑張ってきた。<br><br>
+        今度は、自分のために<br>
+        頑張っていい。
+      </div>
+      <p class="affirmation-text">
+        優しすぎることは、弱さじゃない。<br>
+        それはあなたの魂の形だ。<br><br>
+        でも、その優しさを「外」にだけ向けていたなら、<br>
+        今日から少しだけ「内」にも向けてみてほしい。<br><br>
+        自分を尊重している人を、世界はほっとかない。<br>
+        あなたはもっと、無条件で大きなものを受け取れる。
+      </p>
+    </div>
+
+    <div class="work-box">
+      <div class="work-header">
+        <div class="work-icon">💌</div>
+        <div class="work-title-sm">最後のWORK｜過去の自分への手紙</div>
+      </div>
+      <div class="work-body">
+        <div class="work-q">「よく頑張ってきたね」と、過去の自分に手紙を書いてみてください。</div>
+        <div class="work-hint">いつの自分でも。苦しかったあの頃の自分に、今のあなたから言葉を届けてみてください。</div>
+        <textarea class="work-textarea" style="min-height:180px;" placeholder="あの頃の私へ。
+
+あなたは本当によく頑張っていたよ。…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- クロージング -->
+  <div class="closing">
+    <p class="closing-title">内側の声が変われば、<br>外側の景色が変わる。</p>
+    <p class="closing-text">OUCAは、あなたが本来の自分に還り、<br>自分らしく人生を謳歌する在り方を一緒に探求していきます。</p>
+    <p class="closing-sign">— 在り方デザインコーチ　喜瀬いっそく｜OUCA</p>
+  </div>
+
+</div><!-- /content -->
+
+<script>
+// スクロール進捗バー
+window.addEventListener('scroll', () => {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / total) * 100;
+  document.getElementById('readProgress').style.width = pct + '%';
+});
+
+// セクションのフェードイン
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+// チェックリスト
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+</script>
+</body>
+</html>
